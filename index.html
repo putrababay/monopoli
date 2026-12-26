@@ -67,6 +67,11 @@
       * {
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
+        box-sizing: border-box;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
       }
       body {
         font-family: "Inter", sans-serif;
@@ -657,42 +662,118 @@
         }
       }
 
-      /* Penyesuaian khusus Ponsel Layar Landscape (tinggi <= 560px) */
-      @media (orientation: landscape) and (max-height: 560px) {
-        #game-hud {
-          padding: 6px 10px !important;
+      /* Responsif Font, Gambar & HUD untuk Ponsel Portrait, Ponsel Landscape & Tablet */
+      .corner-player-card {
+        max-width: min(268px, 31vw);
+      }
+      .territory-btn-badge {
+        min-width: 42px;
+      }
+      @media (max-width: 639px) {
+        #lobby-screen h1 {
+          font-size: clamp(1.2rem, 5.2vw, 1.55rem) !important;
         }
-        .corner-player-card {
-          max-width: 162px !important;
-          padding: 4px 7px !important;
-          border-radius: 12px !important;
-          gap: 6px !important;
-        }
-        .corner-player-avatar {
-          width: 28px !important;
-          height: 28px !important;
-          font-size: 14px !important;
-        }
-        .corner-rank-pill {
-          width: 22px !important;
-          height: 22px !important;
-          font-size: 9px !important;
+        #top-utility-bar {
+          gap: 3px !important;
+          padding: 3px 5px !important;
         }
         #top-utility-bar button {
           width: 30px !important;
           height: 30px !important;
-          padding: 0 !important;
+          border-radius: 10px !important;
+        }
+        #btn-toggle-outer-cards {
+          padding: 5px 8px !important;
+          font-size: 10px !important;
+        }
+        #bottom-dice-panel {
+          max-width: calc(100vw - 16px) !important;
+          padding: 6px 8px !important;
+          gap: 8px !important;
+        }
+        #bottom-dice-panel > div:last-child {
+          min-width: 0 !important;
+          flex: 1 1 auto !important;
+        }
+        #btn-roll-dice {
+          font-size: clamp(11px, 3.2vw, 13px) !important;
+          padding: 8px 10px !important;
+        }
+      }
+
+      /* Tablet (640px - 1024px) */
+      @media (min-width: 640px) and (max-width: 1024px) and (min-height: 561px) {
+        .corner-player-card {
+          max-width: clamp(200px, 28vw, 250px) !important;
+          padding: 6px 8px !important;
+        }
+        #lobby-screen > div {
+          max-width: min(92vw, 640px) !important;
+        }
+      }
+
+      /* Penyesuaian khusus Ponsel Layar Landscape (tinggi <= 560px) */
+      @media (orientation: landscape) and (max-height: 560px) {
+        #game-hud {
+          padding: 5px 8px !important;
+        }
+        .corner-player-card {
+          max-width: clamp(178px, 27vw, 232px) !important;
+          padding: 4px 6px !important;
+          border-radius: 12px !important;
+          gap: 5px !important;
+        }
+        .corner-player-avatar {
+          width: 26px !important;
+          height: 26px !important;
+          font-size: 13px !important;
+          border-radius: 8px !important;
+        }
+        .corner-rank-pill {
+          width: 20px !important;
+          height: 20px !important;
+          font-size: 8.5px !important;
+        }
+        .corner-rupiah-strip {
+          flex-wrap: nowrap !important;
+          overflow: hidden !important;
+        }
+        .corner-rupiah-strip .rupiah-mini-chip {
+          font-size: 6.5px !important;
+          padding: 1.5px 3px !important;
+        }
+        .corner-rupiah-strip .rupiah-mini-chip:nth-child(n + 2) {
+          display: none !important;
+        }
+        .territory-btn-badge {
+          min-width: 34px !important;
+          padding: 3px 5px !important;
+          font-size: 8px !important;
           border-radius: 9px !important;
+        }
+        #top-toolbar-wrapper {
+          gap: 6px !important;
+        }
+        #top-utility-bar {
+          padding: 3px 5px !important;
+          gap: 3px !important;
+          border-radius: 12px !important;
+        }
+        #top-utility-bar button {
+          width: 28px !important;
+          height: 28px !important;
+          padding: 0 !important;
+          border-radius: 8px !important;
         }
         #top-utility-bar #btn-theme-switcher {
           width: auto !important;
-          padding: 0 7px !important;
+          padding: 0 6px !important;
         }
         #btn-toggle-outer-cards {
-          height: 30px !important;
-          padding: 0 8px !important;
-          font-size: 10px !important;
-          border-radius: 9px !important;
+          height: 28px !important;
+          padding: 0 7px !important;
+          font-size: 9.5px !important;
+          border-radius: 8px !important;
         }
         #turn-banner {
           padding: 2px 10px !important;
@@ -701,31 +782,48 @@
         #bottom-dice-panel {
           padding: 4px 8px !important;
           border-radius: 14px !important;
-          gap: 8px !important;
-          max-width: 295px !important;
+          gap: 7px !important;
+          max-width: min(325px, 46vw) !important;
+          width: auto !important;
+        }
+        #bottom-dice-panel > div:last-child {
+          width: 100% !important;
+          min-width: 0 !important;
+          max-width: 175px !important;
+          flex: 1 1 auto !important;
+        }
+        #bottom-dice-panel > div:last-child > div,
+        #btn-roll-dice {
+          width: 100% !important;
+          max-width: 175px !important;
+        }
+        #game-timer-pill {
+          margin-bottom: 2px !important;
+          padding: 1px 7px !important;
+          font-size: 9.5px !important;
         }
         #bottom-dice-panel .dice-scene {
-          width: 30px !important;
-          height: 30px !important;
+          width: 28px !important;
+          height: 28px !important;
         }
-        #bottom-dice-panel .face-1 { transform: rotateY(0deg) translateZ(15px) !important; }
-        #bottom-dice-panel .face-2 { transform: rotateX(180deg) translateZ(15px) !important; }
-        #bottom-dice-panel .face-3 { transform: rotateY(-90deg) translateZ(15px) !important; }
-        #bottom-dice-panel .face-4 { transform: rotateY(90deg) translateZ(15px) !important; }
-        #bottom-dice-panel .face-5 { transform: rotateX(-90deg) translateZ(15px) !important; }
-        #bottom-dice-panel .face-6 { transform: rotateX(90deg) translateZ(15px) !important; }
+        #bottom-dice-panel .face-1 { transform: rotateY(0deg) translateZ(14px) !important; }
+        #bottom-dice-panel .face-2 { transform: rotateX(180deg) translateZ(14px) !important; }
+        #bottom-dice-panel .face-3 { transform: rotateY(-90deg) translateZ(14px) !important; }
+        #bottom-dice-panel .face-4 { transform: rotateY(90deg) translateZ(14px) !important; }
+        #bottom-dice-panel .face-5 { transform: rotateX(-90deg) translateZ(14px) !important; }
+        #bottom-dice-panel .face-6 { transform: rotateX(90deg) translateZ(14px) !important; }
         #bottom-dice-panel .pip {
           width: 4px !important;
           height: 4px !important;
         }
         #bottom-dice-panel .pip-center-red {
-          width: 7px !important;
-          height: 7px !important;
+          width: 6.5px !important;
+          height: 6.5px !important;
         }
         #btn-roll-dice {
-          padding: 5px 10px !important;
-          font-size: 11px !important;
-          border-radius: 12px !important;
+          padding: 5px 8px !important;
+          font-size: 10.5px !important;
+          border-radius: 10px !important;
         }
         #dice-charge-labels {
           display: none !important;
@@ -1098,8 +1196,8 @@
       class="hidden ui-layer fixed inset-0 flex flex-col justify-between p-2 sm:p-3.5"
       style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); padding-top: max(0.5rem, env(safe-area-inset-top)); padding-left: max(0.5rem, env(safe-area-inset-left)); padding-right: max(0.5rem, env(safe-area-inset-right));"
     >
-      <!-- Layer 4 Sudut Pemain ala LINE Get Rich (Desktop & HP Landscape) -->
-      <div id="corner-players-layer" class="pointer-events-none">
+      <!-- Layer 4 Sudut Pemain ala LINE Get Rich (Fixed agar tidak mendorong toolbar atas) -->
+      <div id="corner-players-layer" class="fixed inset-0 pointer-events-none z-20">
         <div
           id="corner-player-0"
           class="fixed top-2 left-2 sm:top-3 sm:left-3 z-20 pointer-events-auto"
@@ -6772,27 +6870,27 @@
           const rupiahChips = p.bankrupt ? "" : renderMiniRupiahStrip(p.money, 2);
           const territoryTabArg = ownedCount > 0 ? "owner" : "all";
           hudEl.innerHTML += `
-                    <div class="getrich-card border ${isTurn ? "active-turn-card" : "border-slate-700/80 hover:border-amber-400/70"} px-1.5 py-1 rounded-xl flex items-center gap-1.5 transition-all flex-shrink-0 ${p.bankrupt ? "opacity-40 grayscale" : ""}">
+                    <div class="getrich-card border ${isTurn ? "active-turn-card" : "border-slate-700/80 hover:border-amber-400/70"} px-1.5 py-1 rounded-xl flex items-center gap-1.5 transition-all flex-shrink-0 max-w-[235px] ${p.bankrupt ? "opacity-40 grayscale" : ""}">
                         <button type="button" onclick="window.openPlayerWalletModal('${p.uid}')" title="Klik untuk melihat uang Rupiah & brankas ${p.name}" class="flex items-center gap-1.5 text-left cursor-pointer active:scale-95 min-w-0">
                           <div class="relative flex-shrink-0">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base shadow font-bold" style="background-color: ${p.colorHex}28; border: 2px solid ${p.colorHex}">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-sm sm:text-base shadow font-bold" style="background-color: ${p.colorHex}28; border: 2px solid ${p.colorHex}">
                                 ${p.avatar}
                             </div>
-                            <span class="absolute -top-1.5 -left-1.5 text-[8px] font-black px-1 rounded-full shadow ${rankClass}">${rankLabel}</span>
+                            <span class="absolute -top-1.5 -left-1.5 text-[7.5px] font-black px-1 rounded-full shadow ${rankClass}">${rankLabel}</span>
                           </div>
                           <div class="min-w-0">
                               <div class="text-[10px] font-bold text-white flex items-center gap-1 whitespace-nowrap">
                                   <span class="truncate max-w-[66px]">${p.name}</span>
                                   ${isMe ? '<span class="text-[8px] text-emerald-400 font-semibold">(Kamu)</span>' : ""}
                               </div>
-                              <div class="flex items-center gap-1 flex-wrap">
-                                <span class="text-[10px] font-mono font-black ${p.money < 0 ? "text-rose-400" : "text-amber-300"} leading-tight">${p.bankrupt ? "BANGKRUT" : formatShortRp(p.money)}</span>
-                                ${rupiahChips}
+                              <div class="flex items-center gap-1 flex-nowrap overflow-hidden">
+                                <span class="text-[10px] font-mono font-black ${p.money < 0 ? "text-rose-400" : "text-amber-300"} leading-tight whitespace-nowrap">${p.bankrupt ? "BANGKRUT" : formatShortRp(p.money)}</span>
+                                <span class="inline-flex items-center gap-0.5 flex-shrink-0">${rupiahChips}</span>
                               </div>
-                              <div class="text-[8px] font-mono text-sky-300 leading-none">Tot: ${p.bankrupt ? "-" : formatShortRp(totalWealth)}</div>
+                              <div class="text-[8px] font-mono text-sky-300 leading-none whitespace-nowrap">Tot: ${p.bankrupt ? "-" : formatShortRp(totalWealth)}</div>
                           </div>
                         </button>
-                        <button type="button" onclick="window.openTerritoryDetailModal('${p.uid}', '${territoryTabArg}')" title="Pembelian & Data Detail Wilayah ${p.name}" class="px-1.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[9px] font-black flex flex-col items-center justify-center leading-tight cursor-pointer active:scale-95 flex-shrink-0">
+                        <button type="button" onclick="window.openTerritoryDetailModal('${p.uid}', '${territoryTabArg}')" title="Pembelian & Data Detail Wilayah ${p.name}" class="territory-btn-badge px-1.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[9px] font-black flex flex-col items-center justify-center leading-tight cursor-pointer active:scale-95 flex-shrink-0">
                           <span>🏘️ ${ownedCount}</span>
                           <span class="text-[7px] uppercase tracking-tight">Wilayah</span>
                         </button>
@@ -6803,23 +6901,23 @@
           const cornerSlot = document.getElementById("corner-player-" + idx);
           if (cornerSlot) {
             const isRightSide = idx === 1 || idx === 3;
-            const cornerChips = p.bankrupt ? "" : renderMiniRupiahStrip(p.money, 3);
+            const cornerChips = p.bankrupt ? "" : renderMiniRupiahStrip(p.money, 2);
             cornerSlot.innerHTML = `
-              <div class="corner-player-card getrich-card border-2 ${isTurn ? "active-turn-card" : "hover:border-amber-400/70"} px-2 py-1.5 rounded-2xl flex ${isRightSide ? "flex-row-reverse text-right" : "flex-row text-left"} items-center gap-1.5 transition-all max-w-[268px] ${p.bankrupt ? "opacity-40 grayscale" : ""}" style="border-color: ${isTurn ? "#3b82f6" : p.colorHex + "99"}">
+              <div class="corner-player-card getrich-card border-2 ${isTurn ? "active-turn-card" : "hover:border-amber-400/70"} px-2 py-1.5 rounded-2xl flex ${isRightSide ? "flex-row-reverse text-right" : "flex-row text-left"} items-center gap-1.5 transition-all ${p.bankrupt ? "opacity-40 grayscale" : ""}" style="border-color: ${isTurn ? "#3b82f6" : p.colorHex + "99"}">
                 <button type="button" onclick="window.openPlayerWalletModal('${p.uid}')" title="Klik untuk melihat pecahan uang Rupiah ${p.name}" class="flex ${isRightSide ? "flex-row-reverse text-right" : "flex-row text-left"} items-center gap-1.5 min-w-0 flex-1 cursor-pointer active:scale-95">
-                  <div class="corner-rank-pill w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black shadow-md flex-shrink-0 ${rankClass}">
+                  <div class="corner-rank-pill w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-[9px] sm:text-[10px] font-black shadow-md flex-shrink-0 ${rankClass}">
                     ${rankLabel}
                   </div>
-                  <div class="corner-player-avatar w-8 h-8 rounded-xl flex items-center justify-center text-base shadow font-bold flex-shrink-0" style="background-color: ${p.colorHex}28; border: 2px solid ${p.colorHex}">
+                  <div class="corner-player-avatar w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center text-sm sm:text-base shadow font-bold flex-shrink-0" style="background-color: ${p.colorHex}28; border: 2px solid ${p.colorHex}">
                     ${p.avatar}
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="text-[11px] font-black text-white flex items-center ${isRightSide ? "justify-end" : "justify-start"} gap-1 whitespace-nowrap">
-                      <span class="truncate max-w-[82px]">${p.name}</span>
-                      ${isMe ? '<span class="text-[8px] bg-emerald-500/25 text-emerald-300 px-1 rounded font-bold">KAMU</span>' : ""}
+                    <div class="text-[10px] sm:text-[11px] font-black text-white flex items-center ${isRightSide ? "justify-end" : "justify-start"} gap-1 whitespace-nowrap">
+                      <span class="truncate max-w-[78px] sm:max-w-[92px]">${p.name}</span>
+                      ${isMe ? '<span class="text-[7.5px] bg-emerald-500/25 text-emerald-300 px-1 rounded font-bold">KAMU</span>' : ""}
                     </div>
-                    <div class="flex items-center ${isRightSide ? "justify-end" : "justify-start"} gap-1 flex-wrap mt-0.5">
-                      <span class="text-[10px] font-mono font-black ${p.money < 0 ? "text-rose-400" : "text-amber-300"} leading-tight">
+                    <div class="corner-rupiah-strip flex items-center ${isRightSide ? "justify-end" : "justify-start"} gap-1 flex-nowrap mt-0.5">
+                      <span class="text-[10px] font-mono font-black ${p.money < 0 ? "text-rose-400" : "text-amber-300"} leading-tight whitespace-nowrap">
                         ${p.bankrupt ? "BANGKRUT" : formatShortRp(p.money)}
                       </span>
                       ${cornerChips}
@@ -6829,7 +6927,7 @@
                     </div>
                   </div>
                 </button>
-                <button type="button" onclick="window.openTerritoryDetailModal('${p.uid}', '${territoryTabArg}')" title="Data & Pembelian Wilayah" class="px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/55 text-amber-200 text-[9px] font-black flex flex-col items-center justify-center leading-tight cursor-pointer active:scale-95 flex-shrink-0 shadow">
+                <button type="button" onclick="window.openTerritoryDetailModal('${p.uid}', '${territoryTabArg}')" title="Data & Pembelian Wilayah" class="territory-btn-badge px-1.5 py-1 sm:px-2 sm:py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/55 text-amber-200 text-[8.5px] sm:text-[9px] font-black flex flex-col items-center justify-center leading-tight cursor-pointer active:scale-95 flex-shrink-0 shadow">
                   <span>🏘️ ${ownedCount}</span>
                   <span class="text-[7px] uppercase tracking-tight">Wilayah</span>
                 </button>
@@ -7742,15 +7840,25 @@
         const aspect = w / h;
         const isPortrait = h > w;
         const isMobileLandscape = !isPortrait && h <= 560;
+        const isTablet = w <= 1024 && h > 560;
 
         if (isPortrait) {
           return topDown
-            ? Math.min(37, Math.max(27, 17.5 / aspect))
-            : Math.min(36, Math.max(28, 16 / aspect));
+            ? Math.min(54, Math.max(32, 22.5 / aspect))
+            : Math.min(52, Math.max(31, 21.5 / aspect));
         }
         if (isMobileLandscape) {
-          // Pastikan papan diamond + tumpukan uang muat vertikal di layar HP landscape
-          return topDown ? 28 : 26.5;
+          // Muat papan lengkap di tengah antara toolbar atas dan panel dadu bawah pada layar HP landscape
+          const safeAspect = Math.max(1.3, aspect);
+          return topDown
+            ? Math.max(25.5, 34 / safeAspect)
+            : Math.max(24, 32 / safeAspect);
+        }
+        if (isTablet) {
+          const safeAspect = Math.min(1.4, aspect);
+          return topDown
+            ? Math.max(26, 30 / safeAspect)
+            : Math.max(24.5, 28 / safeAspect);
         }
         return topDown ? 26 : 23.5;
       }
@@ -8176,7 +8284,7 @@
           45,
           window.innerWidth / window.innerHeight,
           0.1,
-          100,
+          180,
         );
         updateCameraPosition();
 
@@ -8363,13 +8471,13 @@
         ctx.strokeRect(28, 28, 456, 456);
 
         // Ikon Udang & Bandeng di arena tengah (berjarak aman dari kas tengah)
-        ctx.font = "38px Inter, sans-serif";
+        ctx.font = "34px Inter, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("🦐   🐟", 256, 76);
+        ctx.fillText("🦐   🐟", 256, 66);
 
         ctx.fillStyle = "#064e3b";
-        ctx.font = "900 38px Inter, sans-serif";
-        ctx.fillText("MONOPOLI 3D", 256, 122);
+        ctx.font = "900 36px Inter, sans-serif";
+        ctx.fillText("MONOPOLI 3D", 256, 108);
 
         ctx.fillStyle = "#92400e";
         ctx.font = "900 50px Inter, sans-serif";
@@ -9283,15 +9391,15 @@
           moneyStacksGroup.add(stack);
         });
 
-        // Tumpukan uang tengah arena menunjukkan total kas beredar
+        // Tumpukan uang tengah arena menunjukkan total kas beredar (diposisikan dekat monumen agar tidak menutupi teks)
         const centerStack = createMoneyStackBundle3D(
           Math.min(18000000, Math.max(1000000, Math.round(totalCirculating / 4))),
           "#fbbf24",
           "💰 KAS BEREDAR",
           formatShortRp(totalCirculating),
         );
-        centerStack.position.set(0, 0.3, -2.55);
-        centerStack.scale.set(0.86, 0.86, 0.86);
+        centerStack.position.set(0, 0.3, -1.68);
+        centerStack.scale.set(0.72, 0.72, 0.72);
         centerPoolGroup.add(centerStack);
       }
 
